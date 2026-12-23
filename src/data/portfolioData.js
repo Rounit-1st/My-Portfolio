@@ -40,21 +40,11 @@ export const SOCIAL_LINKS = [
 
 export const SKILL_CATEGORIES = [
   {
-    title: "Frontend & Web",
-    description: "Building responsive, accessible, and high-performance client applications.",
-    skills: [
-      { name: "React.js", icon: "/About_cards/reactjs.png", level: "Advanced" },
-      { name: "JavaScript (ES6+)", icon: "/About_cards/javascript.png", level: "Advanced" },
-      { name: "TypeScript", icon: "/About_cards/javascript.png", level: "Proficient" },
-      { name: "Tailwind CSS", icon: "/About_cards/tailwind.png", level: "Advanced" },
-      { name: "HTML5 & CSS3", icon: "/About_cards/html.png", level: "Advanced" },
-      { name: "Vite", icon: "/About_cards/css.png", level: "Proficient" },
-    ],
-  },
-  {
     title: "Backend & Systems",
     description: "Designing reliable RESTful APIs, microservices, and persistent databases.",
     skills: [
+      { name: "Kafka" },
+      { name: "MongoDB" },
       { name: "Node.js", icon: "/About_cards/nodejs.png", level: "Advanced" },
       { name: "Express.js", icon: "/img/icons8-express-js.svg", level: "Advanced" },
       { name: "Django", icon: "/img/icons8-django.svg", level: "Proficient" },
@@ -64,15 +54,29 @@ export const SKILL_CATEGORIES = [
     ],
   },
   {
-    title: "AI, Data & Core Engineering",
+    title: "AI & Data",
     description: "Data processing, vector embeddings, algorithms, and systems programming.",
     skills: [
+      { name: "PyTorch" },
+      { name: "Sentence Transformers" },
       { name: "Python", icon: "/img/icons8-python.svg", level: "Advanced" },
       { name: "Pandas", icon: "/img/icons8-pandas.svg", level: "Proficient" },
       { name: "NumPy", icon: "/img/icons8-numpy.svg", level: "Proficient" },
       { name: "Data Structures & Algorithms", icon: "/img/icons8-codeforces-96.png", level: "Advanced" },
       { name: "C / C++", icon: "/img/icons8-python.svg", level: "Proficient" },
       { name: "Vector Search & CLIP", icon: "/img/icons8-pandas.svg", level: "Specialized" },
+    ],
+  },
+  {
+    title: "Frontend & Web",
+    description: "Building responsive, accessible, and high-performance client applications.",
+    skills: [
+      { name: "React.js", icon: "/About_cards/reactjs.png", level: "Advanced" },
+      { name: "JavaScript (ES6+)", icon: "/About_cards/javascript.png", level: "Advanced" },
+      { name: "TypeScript", icon: "/About_cards/javascript.png", level: "Proficient" },
+      { name: "Tailwind CSS", icon: "/About_cards/tailwind.png", level: "Advanced" },
+      { name: "HTML5 & CSS3", icon: "/About_cards/html.png", level: "Advanced" },
+      { name: "Vite", icon: "/About_cards/css.png", level: "Proficient" },
     ],
   },
   {
@@ -104,27 +108,33 @@ export const PIKACHU_TRAIN_SKILLS = [
 
 export const PROJECTS = [
   {
-    id: "ronime",
-    title: "Ronime",
-    subtitle: "Anime Discovery & Trailer Streaming Platform",
-    category: "frontend",
+    id: "televault",
+    title: "TeleVault",
+    isFeatured: true,
+    description: "What if Telegram were a hard drive? I keep the files in Telegram and the folder tree in MongoDB. That way, moving a file only changes a database entry.",
+    tags: ["React", "Node.js", "MongoDB", "Telegram Bot API"],
+    githubUrl: "https://github.com/Rounit-1st/Televault",
+    demo: "https://www.youtube.com/watch?v=Dq0WKjR1af0",
+  },
+  {
+    id: "vectorcart",
+    title: "VectorCart",
+    subtitle: "Multimodal Product Search",
+    category: "ai-data",
     isFeatured: true,
     description:
-      "A web application for discovering anime titles, browsing detailed metadata (synopsis, ratings, recommendations), and watching HD trailers in smooth playback. Features a smart search by title, genre, and release year alongside personalized watchlists.",
-    features: [
-      "Search anime by title, genre, or release season",
-      "Embedded HD trailer player with minimal buffering",
-      "Dedicated detail pages with recommendations and synopsis",
-      "Custom watchlists and bookmarking",
-    ],
-    tags: ["React", "JavaScript", "Tailwind CSS", "REST API", "HTML5 Video"],
-    githubUrl: "https://github.com/Rounit-1st/Ronime",
-    media: {
-      image: "/Projects/projectOneImg.png",
-      video1: "/Projects/projectOneVid.mp4",
-      video2: "/Projects/projectOneVid2.mp4",
-      logo: "/Projects/projectLogo.png",
-    },
+      "A shopper might ask for an orange tee when the catalog calls it “tangerine.” I used Fashion-CLIP and Sentence Transformers to search across images and text, then exposed the search to AI assistants through MCP.",
+    tags: ["Python", "PyTorch", "Fashion-CLIP", "Sentence Transformers", "MCP"],
+    githubUrl: "https://github.com/Rounit-1st/VectorCart",
+  },
+  {
+    id: "desudn",
+    title: "DeSUDN",
+    category: "backend",
+    subtitle: "Peer-to-peer software updates",
+    description: "Clients download pieces of a software update from multiple peers. A distributed hash table helps them find peers, and failed updates roll back automatically.",
+    tags: ["TypeScript", "Node.js", "Kademlia DHT"],
+    githubUrl: "https://github.com/Rounit-1st/DeSUDN/tree/master",
   },
   {
     id: "payment-system",
@@ -133,56 +143,22 @@ export const PROJECTS = [
     category: "backend",
     isFeatured: false,
     description:
-      "A modular payment processing backend structured into five independent microservices for scalability and maintainability. Implements idempotency keys to prevent duplicate transactions, event webhook dispatching, and transaction ledger auditing.",
-    tags: ["TypeScript", "Node.js", "Express", "Microservices", "PostgreSQL"],
+      "Five services split responsibility for users, orders, payments, notifications and API routing. REST handles direct requests, while Kafka carries events between services.",
+    tags: ["TypeScript", "Node.js", "Kafka", "REST"],
     githubUrl: "https://github.com/Rounit-1st/Payment-system",
   },
   {
-    id: "vectorcart",
-    title: "VectorCart",
-    subtitle: "Multimodal Product Search",
-    category: "ai-data",
-    isFeatured: false,
-    description:
-      "A multimodal search service using Fashion-CLIP and Sentence Transformers to connect natural language queries with image embeddings. Integrates Model Context Protocol (MCP) to support agent-driven product discovery.",
-    tags: ["Python", "PyTorch", "Fashion-CLIP", "Sentence Transformers", "MCP"],
-    githubUrl: "https://github.com/Rounit-1st/VectorCart",
-  },
-  {
     id: "clockfire-v2",
-    title: "Clockfire Job Scheduler",
+    title: "ClockFire v2",
     subtitle: "Distributed Task Processing",
     category: "backend",
     isFeatured: false,
     description:
-      "A distributed job scheduling system designed to manage and execute background jobs. Features decoupled service managers and consumer workers, queue management, and retry handling for failed tasks.",
-    tags: ["TypeScript", "Node.js", "Distributed Systems", "Worker Queues"],
+      "The API publishes jobs to Kafka so callers can move on before execution. Separate services persist and schedule jobs for multiple workers.",
+    tags: ["TypeScript", "Node.js", "Kafka", "PostgreSQL", "Valkey"],
     githubUrl: "https://github.com/Rounit-1st/Clockfire-v2",
   },
-  {
-    id: "rasangat",
-    title: "Rasangat",
-    subtitle: "Food Ordering Platform",
-    category: "frontend",
-    isFeatured: false,
-    description:
-      "Full-stack food ordering platform with authentication, interactive menu catalog, live cart management, and payment checkout integration with Stripe.",
-    tags: ["React", "Node.js", "MongoDB", "Express", "Stripe API"],
-    githubUrl: "https://github.com/Rounit-1st/Rasangat",
-  },
-  {
-    id: "muscix",
-    title: "Muscix",
-    subtitle: "Audio Feature Extraction",
-    category: "ai-data",
-    isFeatured: false,
-    description:
-      "Python-based audio processing tool using NumPy and Pandas to extract spectral features, acoustic characteristics, and compute similarity scoring between music tracks.",
-    tags: ["Python", "NumPy", "Pandas", "Audio DSP"],
-    githubUrl: "https://github.com/Rounit-1st/muscix",
-  },
 ];
-
 export const CODING_PROFILES = [
   {
     platform: "Codeforces",
