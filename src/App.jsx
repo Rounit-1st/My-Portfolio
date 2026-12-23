@@ -1,3 +1,4 @@
+import { PeerUpdate, PaymentEvent, JobQueue } from "./components/Diagrams";
 import { useState } from "react";
 import { PERSONAL_INFO as me, SOCIAL_LINKS, PROJECTS, SKILL_CATEGORIES } from "./data/portfolioData";
 
@@ -32,6 +33,12 @@ function FileFlow() {
     <figcaption aria-live="polite">{flows[mode]}</figcaption>
   </figure>
 }
+
+const diagrams = {
+  desudn: <PeerUpdate/>,
+  "payment-system": <PaymentEvent/>,
+  "clockfire-v2": <JobQueue/>,
+};
 
 function Work() {
   const [featured, ai] = PROJECTS;
@@ -69,12 +76,16 @@ function Work() {
       </figure>
     </article>
     {PROJECTS.map(p => !p.isFeatured &&
-      <details key={p.id}>
-        <summary>{p.title}<span>{p.subtitle}</span></summary>
-        <p>{p.description}</p>
-        <p>{p.tags.join(" · ")}</p>
-        <a href={p.githubUrl}>Source code ↗</a>
-      </details>
+      <article key={p.id}>
+        <div>
+          <small>{p.subtitle}</small>
+          <h3>{p.title}</h3>
+          <p>{p.description}</p>
+          <p className="stack">{p.tags.join(" · ")}</p>
+          <div className="links"><a href={p.githubUrl}>Source code ↗</a></div>
+        </div>
+        {diagrams[p.id]}
+      </article>
     )}
   </section>
 }
@@ -107,9 +118,15 @@ export default function App() {
       <Work/>
       <section id="about">
         <h2>About me</h2>
-        <p>When I’m away from these projects, I compete on Codeforces and CodeChef. I spend most of my practice time on graph problems and dynamic programming.</p>
+        <p>I build systems for fun. Sometimes that starts with a question like “Could I turn Telegram into a file system?” My favorite part is working out the messy details, like what should happen if a download stops halfway through.</p>
         {SKILL_CATEGORIES.map(group => <div className="skills" key={group.title}><strong>{group.title}</strong>{group.skills.map(s => s.name).join(" · ")}</div>)}
-        <div className="links" id="profiles">{SOCIAL_LINKS.slice(2).map(s => <a key={s.name} href={s.url}>{s.name} ↗</a>)}</div>
+      </section>
+      <section id="highlights">
+        <h2>Achievements & certifications</h2>
+        <div className="skills"><strong>Amazon ML Challenge 2026</strong>Top 3,000 among 90,000+ participants</div>
+        <div className="skills"><strong>TVS E.P.I.C IT Challenge</strong>Top 500 among 60,000+ participants</div>
+        <div className="skills"><strong>Oracle</strong><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=FF37DE8241BBF935F9D8FEABDBE7C410FEF0FC6FDA4667710BA758F31AF80D39">Agentic AI Certified Foundations Associate ↗</a></div>
+        <div className="skills"><strong>HackerRank</strong><a href="https://www.hackerrank.com/certificates/baf37d130891">SQL Certificate ↗</a></div>
       </section>
     </main>
     <footer id="contact">
