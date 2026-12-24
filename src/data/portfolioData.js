@@ -6,7 +6,7 @@ export const PERSONAL_INFO = {
   bio: "I'm a software engineer focused on building reliable backend systems, clean and practical web applications, and working through algorithmic challenges. Currently exploring distributed systems and multimodal AI.",
   email: "rounitpeppa@gmail.com",
   location: "India",
-  resumeUrl: "https://drive.google.com/file/d/1IW5P_CC2-FeWOGv_NgBsup7_3AphHVJM/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1MKCyJXNJQRChv1IV1N3bvmzAwv_QBKdO/view?usp=sharing",
   dragonGif: "/giphy.gif",
   pikachuTrainGif: "/About_cards/train.gif",
 };
