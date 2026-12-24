@@ -1,6 +1,6 @@
 import { PeerUpdate, PaymentEvent, JobQueue } from "./components/Diagrams";
 import { useState } from "react";
-import { PERSONAL_INFO as me, SOCIAL_LINKS, PROJECTS, SKILL_CATEGORIES } from "./data/portfolioData";
+import { PERSONAL_INFO as me, CODING_PROFILES, SOCIAL_LINKS, PROJECTS, SKILL_CATEGORIES } from "./data/portfolioData";
 
 const flows = {
   Upload: "The server sends the file to Telegram and saves its file ID and folder in MongoDB.",
@@ -43,7 +43,7 @@ const diagrams = {
 function Work() {
   const [featured, ai] = PROJECTS;
   return <section id="projects">
-    <h2>Projects</h2>
+    <h2>Selected projects</h2>
     <article>
       <div>
         <small>Backend</small>
@@ -103,6 +103,7 @@ export default function App() {
   }
   return <>
     <header id="home">
+      <a className="mark" href="#home" aria-label="Rounit Kashyap home">rk<span>.</span></a>
       <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <a href={me.resumeUrl}>Résumé ↗</a>
     </header>
@@ -113,12 +114,27 @@ export default function App() {
           <p>I’m a software engineer in India working on backend systems and AI. Lately I’ve been figuring out how to ship smaller software updates and how to find a shirt from a few words.</p>
           <div className="links"><a href={SOCIAL_LINKS[0].url}>GitHub ↗</a><a href={SOCIAL_LINKS[1].url}>LinkedIn ↗</a><a href={"mailto:"+me.email}>Email me</a></div>
         </div>
-        <img src="/dragon.svg" alt="My dragon burns the bugs" title={me.dragonJoke}/>
+        <img src="/dragon.png" width="1536" height="1024" alt="A little dragon spots a ladybug on its laptop" title={me.dragonJoke}/>
       </div>
       <Work/>
       <section id="about">
-        <h2>About me</h2>
-        <p>I build systems for fun. Sometimes that starts with a question like “Could I turn Telegram into a file system?” My favorite part is working out the messy details, like what should happen if a download stops halfway through.</p>
+        <div>
+          <h2>About me</h2>
+          <p>I build systems for fun. Sometimes that starts with a question like “Could I turn Telegram into a file system?” My favorite part is working out the messy details, like what should happen if a download stops halfway through.</p>
+        </div>
+        <div id="profiles">
+          <h2>Coding profiles</h2>
+          {CODING_PROFILES.map(({ platform, icon, handle, url }) =>
+            <a key={platform} href={url}>
+              <img src={icon} width="26" height="26" alt=""/>
+              {platform}
+              <span>{handle} ↗</span>
+            </a>
+          )}
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Tools & technologies</h2>
         {SKILL_CATEGORIES.map(group => <div className="skills" key={group.title}><strong>{group.title}</strong>{group.skills.map(s => s.name).join(" · ")}</div>)}
       </section>
       <section id="highlights">
@@ -127,6 +143,9 @@ export default function App() {
         <div className="skills"><strong>TVS E.P.I.C IT Challenge</strong>Top 500 among 60,000+ participants</div>
         <div className="skills"><strong>Oracle</strong><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=FF37DE8241BBF935F9D8FEABDBE7C410FEF0FC6FDA4667710BA758F31AF80D39">Agentic AI Certified Foundations Associate ↗</a></div>
         <div className="skills"><strong>HackerRank</strong><a href="https://www.hackerrank.com/certificates/baf37d130891">SQL Certificate ↗</a></div>
+        <h3>Campus leadership</h3>
+        <div className="skills"><strong>Inspire Club</strong>Tech Lead · 2025–2026</div>
+        <div className="skills"><strong>Aarzoo</strong>Craft Wing Coordinator · 2024–2025</div>
       </section>
     </main>
     <footer id="contact">

@@ -24,18 +24,6 @@ export const SOCIAL_LINKS = [
     handle: "rounit-kashyap",
     icon: "/img/icons8-linkedin.svg",
   },
-  {
-    name: "Codeforces",
-    url: "https://codeforces.com/profile/forcerounit",
-    handle: "forcerounit",
-    icon: "/img/icons8-codeforces-96.png",
-  },
-  {
-    name: "CodeChef",
-    url: "https://www.codechef.com/users/chefrounit",
-    handle: "chefrounit",
-    icon: "/img/icons8-codechef.svg",
-  },
 ];
 
 export const SKILL_CATEGORIES = [
@@ -161,31 +149,21 @@ export const PROJECTS = [
 ];
 export const CODING_PROFILES = [
   {
+    platform: "LeetCode",
+    handle: "rounitpeppa",
+    url: "https://leetcode.com/u/rounitpeppa/",
+    icon: "/img/leetcode.svg",
+  },
+  {
+    platform: "CodeChef",
+    handle: "rounitchef",
+    url: "https://www.codechef.com/users/rounitchef",
+    icon: "/img/icons8-codechef.svg",
+  },
+  {
     platform: "Codeforces",
     handle: "forcerounit",
     url: "https://codeforces.com/profile/forcerounit",
     icon: "/img/icons8-codeforces-96.png",
-    note: "Regular participant in algorithmic contests, practicing graph algorithms, dynamic programming, and binary search.",
-  },
-  {
-    platform: "CodeChef",
-    handle: "chefrounit",
-    url: "https://www.codechef.com/users/chefrounit",
-    icon: "/img/icons8-codechef.svg",
-    note: "Participates in rated rounds solving mathematical, combinatorics, and greedy problem sets.",
-  },
-  {
-    platform: "GitHub",
-    handle: "Rounit-1st",
-    url: "https://github.com/Rounit-1st",
-    icon: "/Hyper_Image/github.png",
-    note: "Open-source projects across backend microservices, multimodal search, web applications, and utility tools.",
-  },
-  {
-    platform: "LinkedIn",
-    handle: "rounit-kashyap",
-    url: "https://www.linkedin.com/in/rounit-kashyap/",
-    icon: "/img/icons8-linkedin.svg",
-    note: "Professional profile for software engineering roles, work history, and engineering discussions.",
   },
 ];
