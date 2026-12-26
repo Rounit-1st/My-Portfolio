@@ -65,10 +65,10 @@ function Work() {
         <svg viewBox="0 0 420 140" aria-hidden="true">
           <text x="103" y="56">Text embedding</text>
           {[5,13,7,17,8,12,4,14,9,6,15,7,10,4,14,8].map((h,i) =>
-            <rect key={i} x={42+i*8} y={90-h} width="4" height={h*2} style={{fill:i%3 ? "#21221e":"#ff693a",stroke:"none"}}/>)}
+            <rect key={i} x={42+i*8} y={90-h} width="4" height={h*2} style={{fill:i%3 ? "var(--ink)":"var(--accent)",stroke:"none"}}/>)}
           <path d="M187 72H248m-9-9 9 9-9 9"/>
           <g transform="rotate(9 330 70)">
-            <path style={{fill:"#ff693a"}} d="M310 20Q330 43 350 20L392 42 375 70 361 62V122H299V62L285 70 268 42Z"/>
+            <path className="accent" d="M310 20Q330 43 350 20L392 42 375 70 361 62V122H299V62L285 70 268 42Z"/>
             <path d="M304 24Q330 56 356 24M299 114H361M338 56h15v13l-8 4-7-4Z"/>
           </g>
         </svg>

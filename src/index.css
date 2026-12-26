@@ -26,11 +26,11 @@
 
 * {box-sizing:border-box}
 :root {
-  --ink:#211e1a;
-  --accent:#f96519;
-  --rule:1px solid #bab3a8;
+  --ink:#21221e;
+  --accent:#ff693a;
+  --rule:1px solid #c7c4b9;
   --display:Fraunces,Georgia,serif;
-  --paper:#ffe4cc;
+  --paper:#faf7ef;
   background:var(--paper);
   color:var(--ink);
   font:16px/1.5 'DM Sans',Arial,sans-serif;
@@ -67,10 +67,16 @@ article small,.stack {font:14px/1.4 monospace;color:#9e390b}
 .stack {color:#565249}
 .modes {justify-content:center;gap:18px;font-size:15px}
 button[aria-pressed=true] {text-decoration:underline 2px var(--accent);text-underline-offset:5px}
+figure {
+  padding:clamp(10px,1.5vw,18px);
+  background:radial-gradient(#dad5c7 .8px,transparent 1px) 0 0/12px 12px #f3efe4;
+  border:var(--rule);
+  border-radius:8px;
+}
 svg {display:block;width:100%;margin:12px 0}
 rect,path {fill:var(--paper);stroke:var(--ink);stroke-width:2}
 path {fill:none}
-text {text-anchor:middle;font:bold 14px monospace}
+text {fill:var(--ink);text-anchor:middle;font:bold 14px monospace}
 circle {fill:var(--accent);stroke:var(--ink)}
 .accent {fill:var(--accent)}
 figcaption {font:italic 400 16px/1.4 var(--display);color:#524b44}
