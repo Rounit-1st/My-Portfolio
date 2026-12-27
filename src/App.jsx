@@ -49,7 +49,7 @@ function Work() {
         <small>Backend</small>
         <h3>{featured.title}</h3>
         <p>{featured.description}</p>
-        <div className="links"><a href={featured.demo}>Watch demo ↗</a><a href={featured.githubUrl}>Source code ↗</a></div>
+        <div className="links"><a className="external" href={featured.demo}>Watch demo</a><a className="external" href={featured.githubUrl}>Source code</a></div>
       </div>
       <FileFlow/>
     </article>
@@ -58,7 +58,7 @@ function Work() {
         <small>AI search</small>
         <h3>{ai.title}</h3>
         <p>{ai.description}</p>
-        <div className="links"><a href={ai.githubUrl+"#demo"}>Watch demo ↗</a><a href={ai.githubUrl}>Source code ↗</a></div>
+        <div className="links"><a className="external" href={ai.githubUrl+"#demo"}>Watch demo</a><a className="external" href={ai.githubUrl}>Source code</a></div>
       </div>
       <figure>
         <small>“Show me an orange tee”</small>
@@ -82,7 +82,7 @@ function Work() {
           <h3>{p.title}</h3>
           <p>{p.description}</p>
           <p className="stack">{p.tags.join(" · ")}</p>
-          <div className="links"><a href={p.githubUrl}>Source code ↗</a></div>
+          <div className="links"><a className="external" href={p.githubUrl}>Source code</a></div>
         </div>
         {diagrams[p.id]}
       </article>
@@ -105,16 +105,17 @@ export default function App() {
     <header id="home">
       <a className="mark" href="#home" aria-label="Rounit Kashyap home">rk<span>.</span></a>
       <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-      <a href={me.resumeUrl}>Résumé ↗</a>
+      <a href={me.resumeUrl} className="external">Résumé</a>
     </header>
     <main>
       <div className="intro">
         <div>
           <h1>{me.name}</h1>
           <p>I’m a software engineer in India working on backend systems and AI. Lately I’ve been figuring out how to ship smaller software updates and how to find a shirt from a few words.</p>
-          <div className="links"><a href={SOCIAL_LINKS[0].url}>GitHub ↗</a><a href={SOCIAL_LINKS[1].url}>LinkedIn ↗</a><a href={"mailto:"+me.email}>Email me</a></div>
+          <div className="links"><a href={SOCIAL_LINKS[0].url} className="external">GitHub</a><a href={SOCIAL_LINKS[1].url} className="external">LinkedIn</a><a href={"mailto:"+me.email}>Email me</a></div>
         </div>
         <img src="/dragon.png" width="1536" height="1024" alt="A little dragon spots a ladybug on its laptop" title={me.dragonJoke}/>
+        <a className="scroll-link" href="#projects">View projects</a>
       </div>
       <Work/>
       <section id="about">
@@ -128,7 +129,7 @@ export default function App() {
             <a key={platform} href={url}>
               <img src={icon} width="26" height="26" alt=""/>
               {platform}
-              <span>{handle} ↗</span>
+              <span className="external">{handle}</span>
             </a>
           )}
         </div>
@@ -141,8 +142,8 @@ export default function App() {
         <h2>Achievements & certifications</h2>
         <div className="skills"><strong>Amazon ML Challenge 2026</strong>Top 3,000 among 90,000+ participants</div>
         <div className="skills"><strong>TVS E.P.I.C IT Challenge</strong>Top 500 among 60,000+ participants</div>
-        <div className="skills"><strong>Oracle</strong><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=FF37DE8241BBF935F9D8FEABDBE7C410FEF0FC6FDA4667710BA758F31AF80D39">Agentic AI Certified Foundations Associate ↗</a></div>
-        <div className="skills"><strong>HackerRank</strong><a href="https://www.hackerrank.com/certificates/baf37d130891">SQL Certificate ↗</a></div>
+        <div className="skills"><strong>Oracle</strong><a className="external" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=FF37DE8241BBF935F9D8FEABDBE7C410FEF0FC6FDA4667710BA758F31AF80D39">Agentic AI Certified Foundations Associate</a></div>
+        <div className="skills"><strong>HackerRank</strong><a className="external" href="https://www.hackerrank.com/certificates/baf37d130891">SQL Certificate</a></div>
         <h3>Campus leadership</h3>
         <div className="skills"><strong>Inspire Club</strong>Tech Lead · 2025–2026</div>
         <div className="skills"><strong>Aarzoo</strong>Craft Wing Coordinator · 2024–2025</div>
@@ -150,7 +151,7 @@ export default function App() {
     </main>
     <footer id="contact">
       <h2>Contact</h2>
-      <div className="links"><a href={"mailto:"+me.email}>{me.email} ↗</a><button onClick={copyEmail} aria-live="polite">{copy}</button><a href="#home">Back to top ↑</a></div>
+      <div className="links"><a className="external" href={"mailto:"+me.email}>{me.email}</a><button onClick={copyEmail} aria-live="polite">{copy}</button><a href="#home">Back to top</a></div>
     </footer>
   </>
 }
